@@ -1,4 +1,4 @@
-# Análise Espaço-Temporal do Índice Espectral CO₂Flux no Perímetro Urbano de Barreiras-BA (2016–2025)
+# Análise Espaço-Temporal do Índice Espectral Fluxo de CO2 no Perímetro Urbano de Barreiras-BA (2016–2025)
 
 Repositório contendo o código-fonte em JavaScript desenvolvido para a plataforma **Google Earth Engine (GEE)**, referente ao Trabalho de Conclusão de Curso (TCC) apresentado ao Curso de Bacharelado em Ciências Biológicas da **Universidade Federal do Oeste da Bahia (UFOB)**.
 
@@ -8,13 +8,13 @@ Repositório contendo o código-fonte em JavaScript desenvolvido para a platafor
 
 ## Sobre o Projeto
 
-O script realiza o processamento digital de imagens orbitais em ambiente de computação em nuvem para analisar a dinâmica espaço-temporal do potencial de assimilação de carbono da vegetação intraurbana de Barreiras, Bahia, ao longo do decênio de **2016 a 2025**, totalizando **1.065 cenas orbitais válidas** da constelação Sentinel-2.
+O script realiza o processamento digital de imagens orbitais em ambiente de computação em nuvem para analisar a dinâmica espaço-temporal do potencial de assimilação de carbono no perímetro urbano de Barreiras, Bahia, ao longo do decênio de **2016 a 2025**, totalizando **1.065 cenas orbitais válidas** da constelação Sentinel-2.
 
 ### Principais etapas executadas no script:
 1. **Aquisição e Fusão de Dados (*Data Fusion*):** Carregamento da coleção harmonizada Sentinel-2 (`COPERNICUS/S2_HARMONIZED`, resolução espacial de 10 m) e vinculação à coleção de probabilidade de nuvens (`COPERNICUS/S2_CLOUD_PROBABILITY`) via `ee.Join.saveFirst()`.
 2. **Filtragem de Nuvens e Efeitos de Borda:** Mascaramento probabilístico (< 40%) e remoção de pixels ruidosos nas bordas das órbitas utilizando as bandas B8A e B9.
-3. **Modelagem Espectral (`CO2_Index`):** Cálculo anual por mediana dos índices **NDVI**, **PRI adaptado** (`PRI_proxy`), **PRI escalonado** (`sPRI`) e do modelo integrativo **CO₂Flux** (`NDVI × sPRI`).
-4. **Análise Estatística Não Paramétrica:** Execução pixel a pixel do teste de **Mann-Kendall** (direção e significância estatística com α = 0,05) e do **Estimador de Declive de Sen** (*Sen's Slope* - magnitude anual).
+3. **Modelagem Espectral (`Fluxo de CO2`):** Cálculo anual por mediana dos índices **NDVI**, **PRI adaptado** (`PRI_proxy`), **PRI escalonado** (`sPRI`) e do modelo integrativo **Fluxo de CO2** (`NDVI × sPRI`).
+4. **Análise Estatística Não Paramétrica:** Execução pixel a pixel do teste de **Mann-Kendall** (significância estatística com α = 0,05) e do **Estimador de Declive de Sen** (*Sen's Slope* - Direção anual).
 5. **Quantificação Territorial e Exportação:** Cálculo das áreas em hectares (ha) e porcentagem (%) para as cinco classes de tendência e exportação dos produtos tabulares (`.csv`) e matriciais (`.tif`).
 
 ## Como executar
